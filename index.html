@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Motors | Premium Second Hand Cars</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f4f4f5',
+                            100: '#e4e4e7',
+                            200: '#d4d4d8',
+                            300: '#a1a1aa',
+                            400: '#71717a',
+                            500: '#52525b',
+                            600: '#3f3f46',
+                            700: '#27272a',
+                            800: '#18181b',
+                            900: '#09090b',
+                            accent: '#d4af37', // Gold for premium feel
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-brand-900 text-brand-50 font-sans antialiased selection:bg-brand-accent selection:text-brand-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 backdrop-blur-md bg-brand-900/80 border-b border-brand-800 py-2" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="#" class="font-serif text-2xl font-bold tracking-wider text-white">
+                        AURA<span class="text-brand-accent">MOTORS</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-brand-200 hover:text-brand-accent transition-colors text-sm uppercase tracking-widest font-medium">Home</a>
+                    <a href="#inventory" class="text-brand-200 hover:text-brand-accent transition-colors text-sm uppercase tracking-widest font-medium">Inventory</a>
+                    <a href="#about" class="text-brand-200 hover:text-brand-accent transition-colors text-sm uppercase tracking-widest font-medium">About</a>
+                    <a href="#contact" class="text-brand-200 hover:text-brand-accent transition-colors text-sm uppercase tracking-widest font-medium">Contact</a>
+                    <button class="bg-brand-accent text-brand-900 px-6 py-2 rounded-sm font-medium hover:bg-white transition-colors uppercase tracking-wider text-sm">
+                        Book Test Drive
+                    </button>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-brand-200 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Background Image -->
+            <div class="absolute inset-0 bg-brand-900/60 z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-900 via-transparent to-brand-900/40 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&q=80&w=2069&ixlib=rb-4.0.3" alt="Premium Luxury Car" class="w-full h-full object-cover object-center scale-105 animate-slow-zoom">
+        </div>
+
+        <div class="relative z-20 text-center px-4 max-w-5xl mx-auto mt-16 fade-in-up">
+            <span class="text-brand-accent uppercase tracking-[0.3em] text-sm font-semibold mb-6 block">The Pinnacle of Automotive Excellence</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 leading-tight">
+                Curated <span class="italic font-light">Luxury</span>. <br> Uncompromised <span class="italic font-light">Quality</span>.
+            </h1>
+            <p class="text-brand-200 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                Discover the world's most exclusive collection of pre-owned prestige vehicles. Meticulously inspected, flawlessly presented.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#inventory" class="bg-brand-accent text-brand-900 px-8 py-4 rounded-sm font-semibold hover:bg-white transition-all uppercase tracking-widest text-sm inline-flex items-center justify-center group">
+                    Explore Collection
+                    <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#contact" class="border border-brand-200 text-brand-100 px-8 py-4 rounded-sm font-semibold hover:bg-brand-200 hover:text-brand-900 transition-all uppercase tracking-widest text-sm text-center inline-flex items-center justify-center">
+                    Concierge Service
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search/Filter Section -->
+    <section class="relative z-30 -mt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-brand-800 border border-brand-700 p-8 shadow-2xl backdrop-blur-lg rounded-sm shadow-brand-900/50">
+            <form class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-brand-400 mb-2">Make</label>
+                    <select class="w-full bg-brand-900 border border-brand-700 text-brand-100 py-3 px-4 focus:outline-none focus:border-brand-accent transition-colors appearance-none cursor-pointer">
+                        <option>All Makes</option>
+                        <option>Porsche</option>
+                        <option>Ferrari</option>
+                        <option>Lamborghini</option>
+                        <option>Mercedes-Benz</option>
+                        <option>Aston Martin</option>
+                        <option>Bentley</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-brand-400 mb-2">Body Style</label>
+                    <select class="w-full bg-brand-900 border border-brand-700 text-brand-100 py-3 px-4 focus:outline-none focus:border-brand-accent transition-colors appearance-none cursor-pointer">
+                        <option>All Styles</option>
+                        <option>Coupe</option>
+                        <option>Convertible</option>
+                        <option>SUV</option>
+                        <option>Sedan</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-brand-400 mb-2">Max Price</label>
+                    <select class="w-full bg-brand-900 border border-brand-700 text-brand-100 py-3 px-4 focus:outline-none focus:border-brand-accent transition-colors appearance-none cursor-pointer">
+                        <option>No Limit</option>
+                        <option>$100,000</option>
+                        <option>$250,000</option>
+                        <option>$500,000</option>
+                        <option>$1,000,000+</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" class="w-full bg-white text-brand-900 py-3 px-4 font-semibold hover:bg-brand-accent transition-colors uppercase tracking-widest text-sm flex items-center justify-center rounded-sm">
+                        <i class="fas fa-search mr-2"></i> Find Vehicle
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Featured Vehicles -->
+    <section id="inventory" class="py-24 bg-brand-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-accent uppercase tracking-[0.2em] text-sm font-semibold mb-3 block">Showcase</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-white">Masterpieces in Motion</h2>
+                <div class="w-24 h-1 bg-brand-accent mx-auto mt-6 opacity-50"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Car Card 1 -->
+                <div class="group cursor-pointer bg-brand-800 border border-brand-700 hover:border-brand-accent/50 transition-all duration-500 overflow-hidden rounded-sm shadow-xl hover:shadow-brand-accent/10">
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute inset-0 bg-brand-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1503376712341-b040a455a231?auto=format&fit=crop&q=80&w=2073&ixlib=rb-4.0.3" alt="Porsche 911" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 z-20 bg-brand-900/80 backdrop-blur-sm text-brand-accent text-xs font-bold uppercase tracking-wider px-3 py-1 border border-brand-700">
+                            Pristine Condition
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-serif font-bold text-white group-hover:text-brand-accent transition-colors">2021 Porsche 911 GT3</h3>
+                                <p class="text-brand-400 text-sm mt-1">Chalk Grey • Black Race-Tex</p>
+                            </div>
+                            <span class="text-lg font-bold text-white">$215,000</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 mb-6 border-y border-brand-700/50 py-4">
+                            <div class="text-center">
+                                <span class="block text-brand-300 text-xs uppercase tracking-wider mb-1">Mileage</span>
+                                <span class="text-white text-sm font-medium">4,200 mi</span>
+                            </div>
+                            <div class="text-center border-x border-brand-700/50">
+                                <span class="block text-brand-300 text-xs uppercase tracking-wider mb-1">Engine</span>
+                                <span class="text-white text-sm font-medium">4.0L F6</span>
+                            </div>
+                            <div class="text-center">
+                                <span class="block text-brand-300 text-xs uppercase tracking-wider mb-1">0-60 mph</span>
+                                <span class="text-white text-sm font-medium">3.2s</span>
+                            </div>
+                        </div>
+                        <button class="w-full border border-brand-600 text-white py-3 uppercase tracking-widest text-xs font-semibold group-hover:bg-white group-hover:text-brand-900 transition-colors rounded-sm">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Car Card 2 -->
+                <div class="group cursor-pointer bg-brand-800 border border-brand-700 hover:border-brand-accent/50 transition-all duration-500 overflow-hidden rounded-sm shadow-xl hover:shadow-brand-accent/10">
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute inset-0 bg-brand-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80&w=2070&ixlib=rb-4.0.3" alt="Ferrari F8" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 z-20 bg-brand-900/80 backdrop-blur-sm text-brand-accent text-xs font-bold uppercase tracking-wider px-3 py-1 border border-brand-700">
+                            Low Mileage
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-serif font-bold text-white group-hover:text-brand-accent transition-colors">2020 Ferrari F8 Tributo</h3>
+                                <p class="text-brand-400 text-sm mt-1">Rosso Corsa • Nero Leather</p>
+                            </div>
+                            <span class="text-lg font-bold text-white">$345,000</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 mb-6 border-y border-brand-700/50 py-4">
+                            <div class="text-center">
+                                <span class="block text-brand-300 text-xs uppercase tracking-wider mb-1">Mileage</span>
+                                <span class="text-white text-sm font-medium">1,850 mi</span>
+                            </div>
+                            <div class="text-center border-x border-brand-700/50">
+                                <span class="block text-brand-300 text-xs uppercase tracking-wider mb-1">Engine</span>
+                                <span class="text-white text-sm font-medium">3.9L V8</span>
+                            </div>
+                            <div class="text-center">
+                                <span class="block text-brand-300 text-xs uppercase tracking-wider mb-1">0-60 mph</span>
+                                <span class="text-white text-sm font-medium">2.9s</span>
+                            </div>
+                        </div>
+                        <button class="w-full border border-brand-600 text-white py-3 uppercase tracking-widest text-xs font-semibold group-hover:bg-white group-hover:text-brand-900 transition-colors rounded-sm">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Car Card 3 -->
+                <div class="group cursor-pointer bg-brand-800 border border-brand-700 hover:border-brand-accent/50 transition-all duration-500 overflow-hidden rounded-sm shadow-xl hover:shadow-brand-accent/10">
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute inset-0 bg-brand-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd30c2?auto=format&fit=crop&q=80&w=2070&ixlib=rb-4.0.3" alt="Aston Martin" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-serif font-bold text-white group-hover:text-brand-accent transition-colors">2019 Aston Martin DBS</h3>
+                                <p class="text-brand-400 text-sm mt-1">Onyx Black • Obsidian Black</p>
+                            </div>
+                            <span class="text-lg font-bold text-white">$238,500</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 mb-6 border-y border-brand-700/50 py-4">
+                            <div class="text-center">
+                                <span class="block text-brand-300 text-xs uppercase tracking-wider mb-1">Mileage</span>
+                                <span class="text-white text-sm font-medium">6,100 mi</span>
+                            </div>
+                            <div class="text-center border-x border-brand-700/50">
+                                <span class="block text-brand-300 text-xs uppercase tracking-wider mb-1">Engine</span>
+                                <span class="text-white text-sm font-medium">5.2L V12</span>
+                            </div>
+                            <div class="text-center">
+                                <span class="block text-brand-300 text-xs uppercase tracking-wider mb-1">0-60 mph</span>
+                                <span class="text-white text-sm font-medium">3.4s</span>
+                            </div>
+                        </div>
+                        <button class="w-full border border-brand-600 text-white py-3 uppercase tracking-widest text-xs font-semibold group-hover:bg-white group-hover:text-brand-900 transition-colors rounded-sm">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <button class="inline-flex items-center text-brand-200 hover:text-brand-accent uppercase tracking-[0.2em] text-sm font-medium transition-colors group py-3 px-6 border border-brand-700 hover:border-brand-accent rounded-sm">
+                    View Complete Inventory
+                    <i class="fas fa-long-arrow-alt-right ml-3 group-hover:translate-x-2 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="about" class="py-24 bg-brand-800 border-t border-brand-700 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-1/2 h-full opacity-5 pointer-events-none">
+            <svg viewBox="0 0 100 100" class="w-full h-full fill-brand-accent">
+                <path d="M0 100 V 50 Q 25 25 50 50 T 100 50 V 100 z" />
+            </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-brand-accent uppercase tracking-[0.2em] text-sm font-semibold mb-3 block">The Aura Difference</span>
+                    <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-8 leading-tight">Excellence is not an act, but a habit.</h2>
+                    <p class="text-brand-300 text-lg mb-8 leading-relaxed font-light">
+                        Every vehicle in our collection undergoes a rigorous 300-point inspection by factory-certified master technicians. We don't just sell cars; we curate automotive art for the most discerning collectors and enthusiasts.
+                    </p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-900 flex items-center justify-center border border-brand-700 text-brand-accent shadow-inner">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h4 class="text-white font-semibold text-lg">Unmatched Provenance</h4>
+                                <p class="text-brand-400 mt-1 font-light">Complete historical documentation and verified ownership trail.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-900 flex items-center justify-center border border-brand-700 text-brand-accent shadow-inner">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h4 class="text-white font-semibold text-lg">Bespoke Warranty</h4>
+                                <p class="text-brand-400 mt-1 font-light">Comprehensive coverage tailored to your specific vehicle.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-900 flex items-center justify-center border border-brand-700 text-brand-accent shadow-inner">
+                                <i class="fas fa-concierge-bell"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h4 class="text-white font-semibold text-lg">White-Glove Delivery</h4>
+                                <p class="text-brand-400 mt-1 font-light">Enclosed transport and personalized handover anywhere globally.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-accent/20 to-transparent rounded-sm transform translate-x-4 translate-y-4"></div>
+                    <img src="https://images.unsplash.com/photo-1563720225384-9c0f129d2426?auto=format&fit=crop&q=80&w=2070&ixlib=rb-4.0.3" alt="Luxury Car Interior" class="relative z-10 w-full h-auto object-cover rounded-sm shadow-2xl border border-brand-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-900 pt-20 pb-10 border-t border-brand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 lg:col-span-1">
+                    <a href="#" class="font-serif text-2xl font-bold tracking-wider text-white inline-block mb-6">
+                        AURA<span class="text-brand-accent">MOTORS</span>
+                    </a>
+                    <p class="text-brand-400 font-light leading-relaxed mb-6">
+                        Purveyors of the finest pre-owned motorcars in the world. Elevating the standard of automotive retail.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-800 flex items-center justify-center text-brand-300 hover:bg-brand-accent hover:text-brand-900 transition-all border border-brand-700 hover:border-brand-accent">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-800 flex items-center justify-center text-brand-300 hover:bg-brand-accent hover:text-brand-900 transition-all border border-brand-700 hover:border-brand-accent">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-800 flex items-center justify-center text-brand-300 hover:bg-brand-accent hover:text-brand-900 transition-all border border-brand-700 hover:border-brand-accent">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold uppercase tracking-widest text-sm mb-6">Showroom</h4>
+                    <ul class="space-y-4 text-brand-400 font-light">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-brand-accent"></i>
+                            <span>100 Prestige Boulevard<br>Beverly Hills, CA 90210</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-brand-accent"></i>
+                            <span>+1 (800) 555-AURA</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-brand-accent"></i>
+                            <span>concierge@auramotors.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold uppercase tracking-widest text-sm mb-6">Quick Links</h4>
+                    <ul class="space-y-3 font-light">
+                        <li><a href="#" class="text-brand-400 hover:text-brand-accent transition-colors">Current Inventory</a></li>
+                        <li><a href="#" class="text-brand-400 hover:text-brand-accent transition-colors">Sell Your Car</a></li>
+                        <li><a href="#" class="text-brand-400 hover:text-brand-accent transition-colors">Finance Options</a></li>
+                        <li><a href="#" class="text-brand-400 hover:text-brand-accent transition-colors">Our Team</a></li>
+                        <li><a href="#" class="text-brand-400 hover:text-brand-accent transition-colors">News & Events</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold uppercase tracking-widest text-sm mb-6">Newsletter</h4>
+                    <p class="text-brand-400 font-light mb-4 text-sm">Subscribe to receive updates on new arrivals and exclusive events.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email address" class="bg-brand-800 border border-brand-700 text-white px-4 py-3 w-full focus:outline-none focus:border-brand-accent transition-colors text-sm rounded-l-sm">
+                        <button type="submit" class="bg-brand-accent text-brand-900 px-4 py-3 font-semibold hover:bg-white transition-colors rounded-r-sm">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-brand-800 text-center md:flex md:justify-between md:text-left text-brand-500 text-sm font-light">
+                <p>&copy; 2024 Aura Motors. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-4">
+                    <a href="#" class="hover:text-brand-300 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-300 transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-0');
+                nav.classList.remove('py-2');
+                nav.classList.add('bg-brand-900/95');
+                nav.classList.remove('bg-brand-900/80');
+            } else {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-0');
+                nav.classList.add('bg-brand-900/80');
+                nav.classList.remove('bg-brand-900/95');
+            }
+        });
+    </script>
+</body>
+</html>
